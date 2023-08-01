@@ -65,3 +65,31 @@ Odds are the `setup.h` is not set properly, so first invoke `mingw32-make -f mak
 You can then start building the library with `mingw32-make -f makefile.gcc -jX`, where X is the number of threads you want to use (typically 8 on an i7 for instance).
 
 Once this is done, copy content of the include directory to someplace. There, copy the content found in `lib/gcc_dll`. You will be asked to overwrite some file, accept.
+
+### Aether
+
+First make sure you have either built or downloaded all the binaries and include files of the libraries described previously.
+
+Create a build directory that will be used by CMake, and an install directory that will be used to install Aether.
+
+Set CMake to Aether's root directory (containing `CMakeLists.txt`) and the building directory appropriately, click on Configure and select the relevant building solution.
+
+Switch the `TASK` to `"Build CLI+GUI"` and run Configure again to access all the useful variables.
+
+Set the `INSTALL_PATH` variable to your install directory. Next you need to set up the dependencies.
+
+Set `EIGEN3_INCLUDE_DIR` to the directory containing `signature_of_eigen3_matrix_library`
+
+Set `FFTW_INCLUDES` to the directory containing `fftw3.h`, and `FFTW_LIB` to the binary file (`libfftw3-3.dll` on Windows)
+
+Set `FREETYPE_INCLUDE_DIRS` to the Freetype include directory, containing `ft2build.h`, and `FREETYPE_LIBRARIES` to the binary file (`libfreetype.a` on Windows for instance) 
+
+Set `LUA_INCLUDE_DIR` to the Lua directory containing `lua.h`, and `LUA_LIBRARY` to the binary file (`lua54.dll` on Windows)
+
+Set `PNG_INCLUDE_DIR` to the directory containing `png.h`, and `PNG_LIBRARY_RELEASE` to the binary file (`libpng16.dll` on Windows)
+
+Set `WXWIDGETS_INCLUDES` to the directory containing `build.cfg`, and `WXWIDGETS_ADV`, `WXWIDGETS_BASE`, `WXWIDGETS_CORE` and `WXWIDGETS_GL` to the associated binary files. For instance on Windows, and depending on how wxWidgets was built, they are: `wxmsw314u_adv_gcc_mingw64_103.dll` `wxbase314u_gcc_mingw64_103.dll` `wxmsw314u_core_gcc_mingw64_103.dll` `wxmsw314u_gl_gcc_mingw64_103.dll`
+
+Set `ZLIB_INCLUDE_DIR` to the directory containing `zlib.h`, and `ZLIB_LIBRARY_RELEASE` to the binary file (`libzlib.dll` on Windows) Once this is done, click on Generate
+
+Finally, invoque `mingw32-make -jX` (see the wxWidgets guide above) and `mingw32-make install` inside the build directory to build Aether and install it.
