@@ -1,4 +1,62 @@
+# Dependencies
+
 # Linux
+
+Here are the instructions to build the Aether from scratch under Ubuntu with GCC.
+The process should be similar on other Linux distributions.
+
+## Prerequisites
+
+First, you will need building tools. In a terminal, run the following commands
+* sudo apt install gcc
+* sudo apt install g++
+* sudo apt install build-essential
+
+Look for CMake inside Ubuntu Software and install it.
+
+Then, as a convenience, in your user directory create a Libs directory, and sources and builds subdirectories inside it.
+
+## Default packages
+
+You will then need the development packages of the various libraries, to do so, run
+
+* sudo apt install libfftw3-dev
+* sudo apt install libeigen3-dev
+* sudo apt install liblua5.4-dev
+* sudo apt install zlib1g-dev
+* sudo apt install libpng-dev
+* sudo apt install libfreetype-dev
+* sudo apt install libwxgtk3.0-gtk3-dev
+
+## wxWidgets (for the development version)
+
+Inspired from https://wiki.wxwidgets.org/Compiling_and_getting_started
+
+Decompress the [wxWidgets 3.1.4 sources](https://github.com/wxWidgets/wxWidgets/releases/download/v3.1.4/wxWidgets-3.1.4.zip) into the sources directory mentionned previously.
+
+Go into the wxWidget directory, and create a new one called `gtkbuild`. Go into it and launch a terminal there.
+
+First, you'll need to make sure you have the gtk library and the OpenGL dev files with:
+
+* `sudo apt install libgtk2.0-dev`
+* `sudo apt install freeglut3-dev`
+
+Then, we'll run configure with: `../configure --with-gtk=2 --with-opengl --disable-shared --prefix=/home/${USER}/Libs/builds/wxWidgets`
+
+Once this is done, run `make -j N && make install` where N is the number of CPU threads you want to allocate to the process.
+
+## Aether
+
+Create a build directory that will be used by CMake, and an install directory that will be used to install Aether.
+
+Set CMake to Aether's root directory (containing CMakeLists.txt) and the building directory appropriately, click on Configure and select the relevant building solution (Unix Makefiles usually).
+
+Switch the `TASK` to `"Build CLI+GUI"` and run Configure again to access all the useful variables.
+Set the `INSTALL_PATH` variable to your install directory. Most dependencies should be found automatically at this point, but you'll need to define a few ones still.
+
+If you want to use your own wxWidgets library, set `WXWIDGETS_CONFIG_EXECUTABLE` to the `wx-config` file found in `Libs/builds/wxWidgets/bin` and `WXWIDGETS_WXRC_EXECUTABLE` to the `wxrc` file of the same directory. (you might need to click on Configure several times)
+
+Finally, invoque `make -jX` (see the wxWidgets guide above) and make install inside the build directory to build Aether and install it.
 
 # Windows
 
