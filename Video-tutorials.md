@@ -12,8 +12,11 @@ This is a work in progress, only a few videos are available.
 [Diffraction](https://www.youtube.com/watch?v=oEXItuxH3TE)
 
 [Selene - Basic raytracing scene setup](https://www.youtube.com/watch?v=24Y4sUrUKpk)
+
 [Selene - Interface Response Functions](https://www.youtube.com/watch?v=R512DZOEINA)
+
 [Selene - Polychromatic Sources](https://www.youtube.com/watch?v=RNefZtmm_KM)
+
 [Selene - Sensors](https://www.youtube.com/watch?v=ASdgbk59oEY)
 
 [Graphical fitting](https://www.youtube.com/watch?v=8uTxONPcMyY)
